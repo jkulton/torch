@@ -1,0 +1,229 @@
+/* Reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base */
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Container */
+.container {
+    width: 60%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+    animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Search bar */
+.search-bar {
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-accent);
+    color: var(--color-primary);
+    font-family: var(--font-family);
+    font-size: 16px;
+    outline: none;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.search-bar input:focus {
+    opacity: 1;
+}
+
+.search-bar input::placeholder {
+    color: var(--color-primary);
+    opacity: 0.4;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 16px;
+    opacity: 0.6;
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+/* Apps grid */
+.apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.app-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.app-card:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.app-icon {
+    font-size: 35px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.app-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-description {
+    font-size: 11px;
+    color: var(--color-accent);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Bookmarks */
+.bookmarks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.bookmark-category h2 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bookmark-category ul {
+    list-style: none;
+}
+
+.bookmark-category li {
+    margin-bottom: 8px;
+}
+
+.bookmark-category a {
+    font-size: 14px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, padding-left 0.2s ease;
+    display: inline-block;
+}
+
+.bookmark-category a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    padding-left: 6px;
+}
+
+/* Hidden state for search filtering */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .container {
+        width: 80%;
+    }
+}
+
+@media (max-width: 900px) {
+    .apps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .bookmarks {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 670px) {
+    .container {
+        width: 90%;
+    }
+    .apps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .bookmarks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 430px) {
+    .apps {
+        grid-template-columns: 1fr;
+    }
+    .bookmarks {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        flex-direction: column;
+    }
+    .header h1 {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,11 @@
+# build artifacts
+torch
+
+# actual config file
+config.yaml
+
+# local Claude Code settings
+.claude/
+
+# macOS
+.DS_Store

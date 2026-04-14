@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>{{safeCSS (printf ":root { --color-background: %s; --color-primary: %s; --color-accent: %s; --font-family: %s; }" .ThemeColors.Background .ThemeColors.Primary .ThemeColors.Accent .FontFamily)}}</style>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Search..." autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="header">
+            <div class="header-text">
+                <h1>{{.Title}}</h1>
+                {{if .Subtitle}}<p class="subtitle">{{.Subtitle}}</p>{{end}}
+            </div>
+        </div>
+
+        {{if .Apps}}
+        <div class="apps" id="apps">
+            {{range .Apps}}
+            <a href="{{.URL}}" class="app-card" data-name="{{.Name}}" data-description="{{.Description}}" target="_blank" rel="noopener noreferrer">
+                <span class="iconify app-icon" {{safeHTMLAttr (printf "data-icon=%q" .Icon)}}></span>
+                <div class="app-info">
+                    <span class="app-name">{{.Name}}</span>
+                    {{if .Description}}<span class="app-description">{{.Description}}</span>{{end}}
+                </div>
+            </a>
+            {{end}}
+        </div>
+        {{end}}
+
+        {{if .Bookmarks}}
+        <div class="bookmarks" id="bookmarks">
+            {{range .Bookmarks}}
+            <div class="bookmark-category" data-category="{{.Category}}">
+                <h2>{{.Category}}</h2>
+                <ul>
+                    {{range .Links}}
+                    <li><a href="{{.URL}}" data-name="{{.Name}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a></li>
+                    {{end}}
+                </ul>
+            </div>
+            {{end}}
+        </div>
+        {{end}}
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

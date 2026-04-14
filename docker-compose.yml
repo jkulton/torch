@@ -1,0 +1,7 @@
+services:
+  torch:
+    build: .
+    container_name: torch
+    ports:
+      - "5005:5005"
+    restart: unless-stopped

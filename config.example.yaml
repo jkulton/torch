@@ -1,0 +1,53 @@
+title: "Torch"
+subtitle: "Your start page"
+
+# Theme: use a preset name OR custom colors
+# Presets: tron, blackboard, espresso, blues, chalk, lime, paper, gazette, vibe
+theme: vibe
+# theme:
+#   background: "#242B33"
+#   primary: "#EFFBFF"
+#   accent: "#6EE2FF"
+
+# Font family: sans-serif | serif | mono
+font: mono
+
+# Apps section — displayed as icon+name cards in a responsive grid
+# Icons use Iconify notation: <set>:<name>, e.g. mdi:server, fa6-solid:house, simple-icons:nginx
+# Browse icons at https://icon-sets.iconify.design/
+apps:
+  - name: Torch
+    url: http://localhost:5005
+    icon: mdi:plex
+    description: Media Server
+  - name: Portainer
+    url: https://portainer.example.com
+    icon: mdi:docker
+    description: Containers
+
+# Bookmarks section — organized by category
+bookmarks:
+  - category: Dev
+    links:
+      - name: GitHub
+        url: https://github.com
+      - name: Stack Overflow
+        url: https://stackoverflow.com
+  - category: Media
+    links:
+      - name: YouTube
+        url: https://youtube.com
+      - name: Spotify
+        url: https://spotify.com
+  - category: Cloud
+    links:
+      - name: Dropbox
+        url: https://dropbox.com
+      - name: Google Drive
+        url: https://drive.google.com
+  - category: Comms
+    links:
+      - name: Discord
+        url: https://discord.com
+      - name: Slack
+        url: https://slack.com
